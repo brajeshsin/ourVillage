@@ -3,7 +3,8 @@ import { useState } from "react";
 import {
   ArrowRight, ArrowDown, MapPin, Menu, X, Heart, Camera,
   Leaf, Landmark, GraduationCap, Sprout, Users, Home,
-  Compass, CalendarDays, ChevronDown, Quote, Images
+  Compass, CalendarDays, ChevronDown, Quote, Images,
+  ChevronLeft, ChevronRight
 } from "lucide-react";
 
 const photos = {
@@ -128,30 +129,41 @@ function App() {
     {
       src: "/images/kishunikhera-road-01.jpeg",
       alt: "Road in Kishunikhera village, Dhankoli, Unnao",
-      caption: "Village Road — 01",
+      caption: "The Village Path",
     },
     {
       src: "/images/kishunikhera-road-02.jpeg",
       alt: "Rural road in Kishunikhera, Uttar Pradesh",
-      caption: "Village Road — 02",
+      caption: "Our Roads, Our Roots",
     },
     {
       src: "/images/kishunikhera-road-03.jpeg",
       alt: "Road and surroundings of Kishunikhera village",
-      caption: "Village Road — 03",
+      caption: "Paths of Kishunikhera",
     },
     {
       src: "/images/kishunikhera-road-04.jpeg",
       alt: "Village connectivity road in Kishunikhera, Unnao",
-      caption: "Village Road — 04",
+      caption: "Connecting Our Village",
     },
     {
       src: "/images/kishunikhera-road-05.jpeg",
       alt: "Local road in Kishunikhera village",
-      caption: "Village Road — 05",
+      caption: "The Way Through Home",
     },
   ];
   const hi = language === "HI";
+
+  const changeRoadPhoto = (direction) => {
+    const currentIndex = roadPhotos.findIndex(
+      (photo) => photo.src === selectedRoad.src
+    );
+
+    const nextIndex =
+      (currentIndex + direction + roadPhotos.length) % roadPhotos.length;
+
+    setSelectedRoad(roadPhotos[nextIndex]);
+  };
 
   const navItems = [
     ["Home", "होम", "#home"],
@@ -211,7 +223,7 @@ function App() {
 
       {/* 01 HERO */}
       <section id="home" className="relative flex min-h-[650px] items-center bg-forest md:min-h-[740px]">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url("${photos.hero}")` }} />
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: 'url("/images/kishunikhera-road-01.jpeg")' }} />
         <div className="absolute inset-0 bg-gradient-to-r from-[#08291d]/90 via-[#08291d]/55 to-[#08291d]/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#08291d]/50 via-transparent to-transparent" />
 
@@ -291,9 +303,9 @@ function App() {
       </section>
 
       {/* 02 ROADS & CONNECTIVITY */}
+
       <section id="roads" className="bg-white px-5 py-24 md:py-28">
         <div className="mx-auto max-w-[1180px]">
-
           <SectionHeading
             number="02"
             eyebrow={hi ? "सड़कें और आवागमन" : "Roads & Connectivity"}
@@ -322,10 +334,8 @@ function App() {
                     className="h-64 w-full object-cover transition duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent opacity-70" />
-                  <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-2 text-[10px] font-bold tracking-wider text-forest">
-                    ROAD {String(index + 1).padStart(2, "0")}
-                  </span>
                 </div>
+
                 <div className="flex items-center justify-between p-5">
                   <span className="font-heading text-lg font-bold text-forest">
                     {hi ? `गाँव का रास्ता ${index + 1}` : photo.caption}
@@ -351,24 +361,67 @@ function App() {
             aria-modal="true"
             aria-label="Road photograph preview"
           >
+            {/* Close Button */}
             <button
               type="button"
               onClick={() => setSelectedRoad(null)}
-              className="absolute right-5 top-5 rounded-full bg-white/15 p-3 text-white hover:bg-white/30"
+              className="absolute right-5 top-5 rounded-full bg-white/15 p-3 text-white transition hover:bg-white/30"
               aria-label="Close image preview"
             >
               <X size={24} />
             </button>
 
-            <img
-              src={selectedRoad.src}
-              alt={selectedRoad.alt}
-              className="max-h-[85vh] max-w-full rounded-xl object-contain"
+            {/* Previous Photo */}
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                changeRoadPhoto(-1);
+              }}
+              className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/20 p-3 text-white backdrop-blur-md transition hover:bg-white/40 md:left-8"
+              aria-label="Previous photo"
+            >
+              <ChevronLeft size={30} />
+            </button>
+
+            {/* Current Photo */}
+            <div
+              className="flex max-h-[90vh] flex-col items-center gap-4"
               onClick={(event) => event.stopPropagation()}
-            />
+            >
+              <img
+                src={selectedRoad.src}
+                alt={selectedRoad.alt}
+                className="max-h-[80vh] max-w-full rounded-xl object-contain"
+              />
+
+              <p className="text-sm font-medium text-white">
+                {selectedRoad.caption}
+                {" · "}
+                {roadPhotos.findIndex(
+                  (photo) => photo.src === selectedRoad.src
+                ) + 1}
+                {" / "}
+                {roadPhotos.length}
+              </p>
+            </div>
+
+            {/* Next Photo */}
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                changeRoadPhoto(1);
+              }}
+              className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/20 p-3 text-white backdrop-blur-md transition hover:bg-white/40 md:right-8"
+              aria-label="Next photo"
+            >
+              <ChevronRight size={30} />
+            </button>
           </div>
         )}
       </section>
+
 
 
       {/* 03 LIFE IN VILLAGE */}
