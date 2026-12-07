@@ -122,6 +122,35 @@ function App() {
   const [language, setLanguage] = useState("EN");
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const [selectedRoad, setSelectedRoad] = useState(null);
+
+  const roadPhotos = [
+    {
+      src: "/images/kishunikhera-road-01.jpeg",
+      alt: "Road in Kishunikhera village, Dhankoli, Unnao",
+      caption: "Village Road — 01",
+    },
+    {
+      src: "/images/kishunikhera-road-02.jpeg",
+      alt: "Rural road in Kishunikhera, Uttar Pradesh",
+      caption: "Village Road — 02",
+    },
+    {
+      src: "/images/kishunikhera-road-03.jpeg",
+      alt: "Road and surroundings of Kishunikhera village",
+      caption: "Village Road — 03",
+    },
+    {
+      src: "/images/kishunikhera-road-04.jpeg",
+      alt: "Village connectivity road in Kishunikhera, Unnao",
+      caption: "Village Road — 04",
+    },
+    {
+      src: "/images/kishunikhera-road-05.jpeg",
+      alt: "Local road in Kishunikhera village",
+      caption: "Village Road — 05",
+    },
+  ];
   const hi = language === "HI";
 
   const navItems = [
@@ -261,10 +290,91 @@ function App() {
         </div>
       </section>
 
+      {/* 02 ROADS & CONNECTIVITY */}
+      <section id="roads" className="bg-white px-5 py-24 md:py-28">
+        <div className="mx-auto max-w-[1180px]">
+
+          <SectionHeading
+            number="02"
+            eyebrow={hi ? "सड़कें और आवागमन" : "Roads & Connectivity"}
+            title={hi ? "हमारे गाँव के रास्ते।" : "The Roads We Call Home."}
+            subtitle={
+              hi
+                ? "किशुनीखेड़ा की सड़कों और रास्तों की वास्तविक तस्वीरें।"
+                : "A glimpse of the roads and routes of Kishunikhera through local photographs."
+            }
+          />
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {roadPhotos.map((photo, index) => (
+              <button
+                key={photo.src}
+                type="button"
+                onClick={() => setSelectedRoad(photo)}
+                className="group overflow-hidden rounded-2xl bg-[#f3eddf] text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                aria-label={`View ${photo.caption}`}
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    className="h-64 w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent opacity-70" />
+                  <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-2 text-[10px] font-bold tracking-wider text-forest">
+                    ROAD {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between p-5">
+                  <span className="font-heading text-lg font-bold text-forest">
+                    {hi ? `गाँव का रास्ता ${index + 1}` : photo.caption}
+                  </span>
+                  <Camera size={18} className="text-[#a57928]" />
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <p className="mt-7 text-center text-xs text-stone-500">
+            {hi
+              ? "किशुनीखेड़ा की वास्तविक सड़क तस्वीरें।"
+              : "Photographs contributed from Kishunikhera village."}
+          </p>
+        </div>
+
+        {selectedRoad && (
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
+            onClick={() => setSelectedRoad(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Road photograph preview"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedRoad(null)}
+              className="absolute right-5 top-5 rounded-full bg-white/15 p-3 text-white hover:bg-white/30"
+              aria-label="Close image preview"
+            >
+              <X size={24} />
+            </button>
+
+            <img
+              src={selectedRoad.src}
+              alt={selectedRoad.alt}
+              className="max-h-[85vh] max-w-full rounded-xl object-contain"
+              onClick={(event) => event.stopPropagation()}
+            />
+          </div>
+        )}
+      </section>
+
+
       {/* 03 LIFE IN VILLAGE */}
       <section id="life" className="bg-[#f3eddf] px-5 py-24 md:py-28">
         <div className="mx-auto max-w-[1180px]">
-          <SectionHeading number="02" eyebrow={hi ? "हमारी जीवनशैली" : "Everyday village life"} title={hi ? "गाँव की ज़िंदगी, अपने अंदाज़ में।" : "Life in Kishunikhera."} subtitle={hi ? "लोग, खेत, घर और रोज़मर्रा की छोटी-छोटी खुशियाँ।" : "The everyday moments, familiar faces and simple experiences that make a village feel like home."} />
+          <SectionHeading number="03" eyebrow={hi ? "हमारी जीवनशैली" : "Everyday village life"} title={hi ? "गाँव की ज़िंदगी, अपने अंदाज़ में।" : "Life in Kishunikhera."} subtitle={hi ? "लोग, खेत, घर और रोज़मर्रा की छोटी-छोटी खुशियाँ।" : "The everyday moments, familiar faces and simple experiences that make a village feel like home."} />
           <div className="grid gap-6 md:grid-cols-3">
             {lifeCards.map((item, index) => (
               <article key={item.title} className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
