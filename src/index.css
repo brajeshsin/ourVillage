@@ -1,0 +1,48 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #153d2c;
+  --color-forest-dark: #0b261b;
+  --color-ivory: #f8f6ef;
+  --color-gold: #c6a15b;
+  --color-terracotta: #b96d4d;
+
+  --font-heading: "Playfair Display", serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-hindi: "Noto Sans Devanagari", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 76px;
+}
+
+@media (min-width: 768px) {
+  [id] {
+    scroll-margin-top: 84px;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-ivory);
+  color: var(--color-forest-dark);
+  font-family: var(--font-body);
+}
+
+button,
+a,
+[role="button"] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
