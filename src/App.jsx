@@ -124,6 +124,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [selectedRoad, setSelectedRoad] = useState(null);
+  const [showFullHistory, setShowFullHistory] = useState(false);
 
   const roadPhotos = [
     {
@@ -265,7 +266,9 @@ function App() {
           <SectionHeading number="01" eyebrow={hi ? "हमारी जड़ें, हमारा गौरव" : "Our roots, our pride"} title={hi ? "एक छोटा सा गाँव, बड़ा सा दिल।" : "A little place with a big heart."} subtitle={hi ? "हमारे गाँव की पहचान, हमारी मिट्टी और हमारे लोग।" : "A place shaped by familiar lanes, green fields, shared celebrations and the warmth of its people."} />
           <div className="grid items-center gap-12 md:grid-cols-2">
             <div>
-              <img src={photos.village} alt="Rural countryside" className="h-[350px] w-full rounded-2xl object-cover shadow-xl md:h-[440px]" />
+              {/* <img src={photos.village} alt="Rural countryside" className="h-[350px] w-full rounded-2xl object-cover shadow-xl md:h-[440px]" /> */}
+              <img src="/images/kishunikhera-road-03.jpeg" alt="Rural countryside" className="h-[350px] w-full rounded-2xl object-cover shadow-xl md:h-[440px]" />
+
             </div>
             <div>
               <span className="text-xs font-bold tracking-[2px] text-[#a57928]">KISHUNIKHERA · UTTAR PRADESH</span>
@@ -604,6 +607,8 @@ function App() {
           </div>
 
           {/* HISTORY INTRO */}
+
+          {/* HISTORY INTRO */}
           <div className="mt-24 mb-12 max-w-3xl">
             <span className="text-[10px] font-bold tracking-[3px] text-[#a57928]">
               {hi ? "इतिहास के पन्नों से" : "A JOURNEY THROUGH HISTORY"}
@@ -681,239 +686,267 @@ function App() {
                   : "Baiswara has historically been a region of Awadh in Uttar Pradesh, associated with several parts of present-day Unnao and Rae Bareli. It is known for its connection with Bais Rajput heritage and regional history."}
               </p>
 
-              {/* HERITAGE HIGHLIGHTS */}
-              <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
-                {[
-                  {
-                    label: hi ? "समुदाय" : "COMMUNITY",
-                    value: hi ? "बैस ठाकुर" : "Bais Rajput",
-                    icon: "⚜",
-                  },
-                  {
-                    label: hi ? "वंश" : "LINEAGE",
-                    value: hi ? "सूर्यवंशी" : "Suryavanshi",
-                    icon: "☀",
-                  },
-                  {
-                    label: hi ? "गोत्र" : "GOTRA",
-                    value: hi ? "भारद्वाज" : "Bharadwaj",
-                    icon: "ॐ",
-                  },
-                  {
-                    label: hi ? "ऐतिहासिक क्षेत्र" : "HISTORIC REGION",
-                    value: "Baiswara",
-                    icon: "🏛",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="rounded-xl border border-[#dfd2b8] bg-[#fffdf8] p-4 text-center transition-transform duration-300 hover:-translate-y-1"
-                  >
-                    <span className="text-2xl text-[#a57928]">
-                      {item.icon}
-                    </span>
+              {/* EXPANDABLE BAIS HERITAGE DETAILS */}
+              {showFullHistory && (
+                <>
+                  {/* HERITAGE HIGHLIGHTS */}
+                  <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+                    {[
+                      {
+                        label: hi ? "समुदाय" : "COMMUNITY",
+                        value: hi ? "बैस ठाकुर" : "Bais Rajput",
+                        icon: "⚜",
+                      },
+                      {
+                        label: hi ? "वंश" : "LINEAGE",
+                        value: hi ? "सूर्यवंशी" : "Suryavanshi",
+                        icon: "☀",
+                      },
+                      {
+                        label: hi ? "गोत्र" : "GOTRA",
+                        value: hi ? "भारद्वाज" : "Bharadwaj",
+                        icon: "ॐ",
+                      },
+                      {
+                        label: hi ? "ऐतिहासिक क्षेत्र" : "HISTORIC REGION",
+                        value: "Baiswara",
+                        icon: "🏛",
+                      },
+                    ].map((item) => (
+                      <div
+                        key={item.label}
+                        className="rounded-xl border border-[#dfd2b8] bg-[#fffdf8] p-4 text-center transition-transform duration-300 hover:-translate-y-1"
+                      >
+                        <span className="text-2xl text-[#a57928]">
+                          {item.icon}
+                        </span>
 
-                    <p className="mt-3 text-[9px] font-bold tracking-[1.5px] text-[#a57928]">
-                      {item.label}
+                        <p className="mt-3 text-[9px] font-bold tracking-[1.5px] text-[#a57928]">
+                          {item.label}
+                        </p>
+
+                        <p className="mt-2 font-heading text-base font-bold text-forest md:text-lg">
+                          {item.value}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* LINEAGE */}
+                  <div className="mt-12 max-w-3xl">
+                    <h5 className="font-heading text-xl font-bold text-forest md:text-2xl">
+                      {hi
+                        ? "सूर्यवंशी परंपरा और भारद्वाज गोत्र"
+                        : "Suryavanshi Lineage & Bharadwaj Gotra"}
+                    </h5>
+
+                    <p className="mt-4 text-sm leading-8 text-[#66736a]">
+                      {hi
+                        ? "बैस राजपूतों की पारंपरिक वंश पहचान सूर्यवंशी मानी जाती है। सूर्यवंशी परंपरा का संबंध भगवान सूर्य और प्राचीन इक्ष्वाकु वंश से जोड़ा जाता है। बैस राजपूतों की उत्पत्ति से जुड़ी वंश परंपराओं में राजा शालिवाहन का नाम भी मिलता है।"
+                        : "Bais Rajputs are traditionally associated with the Suryavanshi lineage, connected with the Sun and the ancient Ikshvaku dynasty. King Shalivahan is also mentioned in some traditional accounts of Bais Rajput ancestry."}
                     </p>
 
-                    <p className="mt-2 font-heading text-base font-bold text-forest md:text-lg">
-                      {item.value}
+                    <p className="mt-4 text-sm leading-8 text-[#66736a]">
+                      {hi
+                        ? "वंशावली संबंधी परंपराओं में बैस राजपूतों का गोत्र भारद्वाज बताया जाता है, जिसका संबंध महर्षि भारद्वाज से माना जाता है।"
+                        : "Some genealogical traditions identify the Bharadwaj gotra with Bais Rajputs, associated with the ancient sage Maharishi Bharadwaj."}
+                    </p>
+
+                    <div className="mt-5 rounded-xl border-l-4 border-[#b78a36] bg-[#fffdf8] p-5">
+                      <p className="font-heading text-base italic leading-7 text-forest">
+                        {hi
+                          ? "सूर्यवंशी वंश और भारद्वाज गोत्र — बैस ठाकुरों की पारंपरिक वंश पहचान के दो महत्वपूर्ण परिचय हैं।"
+                          : "Suryavanshi lineage and Bharadwaj gotra are two important elements of traditional Bais Rajput identity."}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* HISTORICAL FIGURES */}
+                  <div className="mt-12 max-w-3xl">
+                    <h5 className="font-heading text-xl font-bold text-forest md:text-2xl">
+                      {hi
+                        ? "बैसवाड़ा का उदय और ऐतिहासिक पूर्वज"
+                        : "The Rise of Baiswara & Its Historical Ancestors"}
+                    </h5>
+
+                    <p className="mt-4 text-sm leading-8 text-[#66736a]">
+                      {hi
+                        ? "बैसवाड़ा के इतिहास में अभयचंद बैस का नाम विशेष रूप से उल्लेखनीय है। ऐतिहासिक परंपराओं के अनुसार, उनका संबंध दौंडिया खेड़ा से था। उनके वंशजों ने अवध के इस क्षेत्र में अपना प्रभाव स्थापित किया और बैसवाड़ा की ऐतिहासिक पहचान को मजबूत बनाया।"
+                        : "Abhaychand Bais holds a notable place in traditional accounts of Baiswara. Historical traditions associate him with Daundia Khera, and his descendants are linked with the establishment of Bais Rajput influence in the region."}
+                    </p>
+
+                    <div className="mt-6 rounded-xl bg-forest p-6 md:p-8">
+                      <span className="text-[9px] font-bold tracking-[2px] text-[#efc66e]">
+                        {hi ? "ऐतिहासिक व्यक्तित्व" : "HISTORICAL FIGURE"}
+                      </span>
+
+                      <h6 className="mt-3 font-heading text-2xl font-bold text-white">
+                        {hi ? "राजा तिलोकचंद बैस" : "Raja Tilokchand Bais"}
+                      </h6>
+
+                      <p className="mt-4 text-sm leading-8 text-white/75">
+                        {hi
+                          ? "बैसवाड़ा के इतिहास में राजा तिलोकचंद बैस का भी महत्वपूर्ण स्थान है। उन्हें अभयचंद के वंश से जोड़ा जाता है। उनके शासन और प्रभाव से बैस राजपूतों की क्षेत्रीय पहचान और अधिक मजबूत हुई।"
+                          : "Raja Tilokchand Bais also holds an important place in Baiswara's traditional history. He is associated with the lineage of Abhaychand, and his influence is linked with the growth of Bais Rajput identity in the region."}
+                      </p>
+
+                      <p className="mt-4 text-xs font-semibold tracking-wide text-[#efc66e]">
+                        {hi
+                          ? "दौंडिया खेड़ा — एक महत्वपूर्ण ऐतिहासिक केंद्र"
+                          : "Daundia Khera — An Important Historical Centre"}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* AWADH ERA */}
+                  <div className="mt-12 max-w-3xl">
+                    <h5 className="font-heading text-xl font-bold text-forest md:text-2xl">
+                      {hi
+                        ? "अवध के शासनकाल में बैस राजपूत"
+                        : "Bais Rajputs During the Awadh Era"}
+                    </h5>
+
+                    <p className="mt-4 text-sm leading-8 text-[#66736a]">
+                      {hi
+                        ? "मुगल और अवध के नवाबी काल में बैस राजपूत इस क्षेत्र के कई हिस्सों में प्रभावशाली जमींदारों, तालुकेदारों और स्थानीय शासकों के रूप में जाने जाते थे। क्षेत्र की सामाजिक, राजनीतिक और सांस्कृतिक व्यवस्था में उनकी महत्वपूर्ण भूमिका रही।"
+                        : "During the Mughal and Nawabi periods of Awadh, Bais Rajputs were known in several parts of the region as influential landholders, taluqdars and local leaders. They played an important role in the region's social and political life."}
                     </p>
                   </div>
-                ))}
-              </div>
 
-              {/* LINEAGE */}
-              <div className="mt-12 max-w-3xl">
-                <h5 className="font-heading text-xl font-bold text-forest md:text-2xl">
-                  {hi
-                    ? "सूर्यवंशी परंपरा और भारद्वाज गोत्र"
-                    : "Suryavanshi Lineage & Bharadwaj Gotra"}
-                </h5>
+                  {/* 1857 FREEDOM STRUGGLE */}
+                  <div className="mt-10 rounded-2xl border border-[#dfd2b8] bg-[#fffdf8] p-6 md:p-8">
+                    <span className="text-[10px] font-bold tracking-[2px] text-[#a57928]">
+                      1857 — {hi ? "स्वतंत्रता संग्राम" : "THE FREEDOM STRUGGLE"}
+                    </span>
 
-                <p className="mt-4 text-sm leading-8 text-[#66736a]">
-                  {hi
-                    ? "बैस राजपूतों की पारंपरिक वंश पहचान सूर्यवंशी मानी जाती है। सूर्यवंशी परंपरा का संबंध भगवान सूर्य और प्राचीन इक्ष्वाकु वंश से जोड़ा जाता है। बैस राजपूतों की उत्पत्ति से जुड़ी वंश परंपराओं में राजा शालिवाहन का नाम भी मिलता है।"
-                    : "Bais Rajputs are traditionally associated with the Suryavanshi lineage, connected with the Sun and the ancient Ikshvaku dynasty. King Shalivahan is also mentioned in some traditional accounts of Bais Rajput ancestry."}
-                </p>
+                    <h5 className="mt-3 font-heading text-2xl font-bold text-forest md:text-3xl">
+                      {hi
+                        ? "राणा बेनी माधव सिंह"
+                        : "Rana Beni Madho Singh"}
+                    </h5>
 
-                <p className="mt-4 text-sm leading-8 text-[#66736a]">
-                  {hi
-                    ? "वंशावली संबंधी परंपराओं में बैस राजपूतों का गोत्र भारद्वाज बताया जाता है, जिसका संबंध महर्षि भारद्वाज से माना जाता है।"
-                    : "Some genealogical traditions identify the Bharadwaj gotra with Bais Rajputs, associated with the ancient sage Maharishi Bharadwaj."}
-                </p>
+                    <p className="mt-4 text-sm leading-8 text-[#66736a]">
+                      {hi
+                        ? "1857 का स्वतंत्रता संग्राम बैसवाड़ा के इतिहास का एक महत्वपूर्ण अध्याय है। इस संघर्ष में क्षेत्र के कई स्थानीय नेताओं ने अंग्रेजी शासन के विरुद्ध आवाज उठाई। इनमें राणा बेनी माधव सिंह का नाम विशेष रूप से उल्लेखनीय है। वे शंकरपुर के प्रमुख तालुकेदार थे और 1857 के विद्रोह में अंग्रेजी शासन के विरुद्ध संघर्ष करने वाले प्रमुख क्षेत्रीय नेताओं में शामिल थे।"
+                        : "The freedom struggle of 1857 is an important chapter in Baiswara's history. Among the regional leaders who resisted British rule was Rana Beni Madho Singh, a prominent taluqdar of Shankarpur who took part in the uprising against British authority."}
+                    </p>
+                  </div>
 
-                <div className="mt-5 rounded-xl border-l-4 border-[#b78a36] bg-[#fffdf8] p-5">
-                  <p className="font-heading text-base italic leading-7 text-forest">
-                    {hi
-                      ? "सूर्यवंशी वंश और भारद्वाज गोत्र — बैस ठाकुरों की पारंपरिक वंश पहचान के दो महत्वपूर्ण परिचय हैं।"
-                      : "Suryavanshi lineage and Bharadwaj gotra are two important elements of traditional Bais Rajput identity."}
-                  </p>
-                </div>
-              </div>
+                  {/* KISHUNIKHERA CONNECTION */}
+                  <div className="mt-12 max-w-3xl">
+                    <h5 className="font-heading text-xl font-bold text-forest md:text-2xl">
+                      {hi
+                        ? "किशुनीखेड़ा और हमारी विरासत"
+                        : "Kishunikhera & Our Heritage"}
+                    </h5>
 
-              {/* HISTORICAL FIGURES */}
-              <div className="mt-12 max-w-3xl">
-                <h5 className="font-heading text-xl font-bold text-forest md:text-2xl">
-                  {hi
-                    ? "बैसवाड़ा का उदय और ऐतिहासिक पूर्वज"
-                    : "The Rise of Baiswara & Its Historical Ancestors"}
-                </h5>
+                    <p className="mt-4 text-sm leading-8 text-[#66736a]">
+                      {hi
+                        ? "किशुनीखेड़ा में भी बैस ठाकुर परिवारों की उपस्थिति गाँव की सामाजिक और सांस्कृतिक पहचान का एक महत्वपूर्ण हिस्सा है। यहाँ की पीढ़ियों से जुड़ी यादें, पारिवारिक संस्कार और अपनी जन्मभूमि के प्रति लगाव इस विरासत को आगे बढ़ाते हैं।"
+                        : "Bais Thakur families are also an important part of Kishunikhera's social and cultural identity. Generational memories, family traditions and attachment to the birthplace continue to carry this heritage forward."}
+                    </p>
+                  </div>
 
-                <p className="mt-4 text-sm leading-8 text-[#66736a]">
-                  {hi
-                    ? "बैसवाड़ा के इतिहास में अभयचंद बैस का नाम विशेष रूप से उल्लेखनीय है। ऐतिहासिक परंपराओं के अनुसार, उनका संबंध दौंडिया खेड़ा से था। उनके वंशजों ने अवध के इस क्षेत्र में अपना प्रभाव स्थापित किया और बैसवाड़ा की ऐतिहासिक पहचान को मजबूत बनाया।"
-                    : "Abhaychand Bais holds a notable place in traditional accounts of Baiswara. Historical traditions associate him with Daundia Khera, and his descendants are linked with the establishment of Bais Rajput influence in the region."}
-                </p>
+                  {/* CLOSING HIGHLIGHT */}
+                  <div className="mt-10 rounded-2xl bg-forest px-6 py-8 text-center md:px-10 md:py-10">
+                    <span className="text-3xl">☀</span>
 
-                <div className="mt-6 rounded-xl bg-forest p-6 md:p-8">
-                  <span className="text-[9px] font-bold tracking-[2px] text-[#efc66e]">
-                    {hi ? "ऐतिहासिक व्यक्तित्व" : "HISTORICAL FIGURE"}
+                    <h5 className="mt-4 font-heading text-2xl font-bold leading-relaxed text-white md:text-3xl">
+                      {hi
+                        ? "बैसवाड़ा की धरती, सूर्यवंशी परंपरा और अपनी जड़ों से जुड़ा गौरव।"
+                        : "The Land of Baiswara, Suryavanshi Tradition and Pride in Our Roots."}
+                    </h5>
+
+                    <p className="mt-4 text-xs tracking-[2px] text-[#efc66e]">
+                      {hi
+                        ? "हमारी विरासत • हमारी पहचान"
+                        : "OUR HERITAGE • OUR IDENTITY"}
+                    </p>
+                  </div>
+                </>
+              )}
+
+              {/* READ FULL HISTORY BUTTON */}
+              <button
+                type="button"
+                onClick={() => setShowFullHistory((prev) => !prev)}
+                aria-expanded={showFullHistory}
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-xs font-bold tracking-wide text-white transition hover:bg-[#244f3a]"
+              >
+                {showFullHistory
+                  ? (hi ? "कम दिखाएँ" : "Show Less")
+                  : (hi ? "पूरा इतिहास पढ़ें" : "Read Full History")}
+
+                <ArrowDown
+                  size={16}
+                  className={`transition-transform duration-300 ${showFullHistory ? "rotate-180" : ""
+                    }`}
+                />
+              </button>
+            </article>
+
+            {/* EXPANDABLE REGIONAL HISTORY */}
+            {showFullHistory && (
+              <>
+                {/* 03 - AWADH HERITAGE */}
+                <article className="relative pb-14">
+                  <span className="absolute -left-[37px] top-1 h-4 w-4 rounded-full border-4 border-[#f3eddf] bg-[#b78a36] md:-left-[53px]" />
+
+                  <span className="text-[10px] font-bold tracking-[2px] text-[#a57928]">
+                    03 — {hi ? "अवध की विरासत" : "THE HERITAGE OF AWADH"}
                   </span>
 
-                  <h6 className="mt-3 font-heading text-2xl font-bold text-white">
-                    {hi ? "राजा तिलोकचंद बैस" : "Raja Tilokchand Bais"}
-                  </h6>
+                  <h4 className="mt-3 font-heading text-2xl font-bold text-forest md:text-3xl">
+                    {hi ? "अवध की धरती और हमारी विरासत" : "The Heritage of Awadh"}
+                  </h4>
 
-                  <p className="mt-4 text-sm leading-8 text-white/75">
+                  <p className="mt-5 max-w-3xl text-sm leading-8 text-[#66736a]">
                     {hi
-                      ? "बैसवाड़ा के इतिहास में राजा तिलोकचंद बैस का भी महत्वपूर्ण स्थान है। उन्हें अभयचंद के वंश से जोड़ा जाता है। उनके शासन और प्रभाव से बैस राजपूतों की क्षेत्रीय पहचान और अधिक मजबूत हुई।"
-                      : "Raja Tilokchand Bais also holds an important place in Baiswara's traditional history. He is associated with the lineage of Abhaychand, and his influence is linked with the growth of Bais Rajput identity in the region."}
+                      ? "अवध की धरती अपनी समृद्ध संस्कृति, लोक परंपराओं, भाषा, साहित्य और सामाजिक जीवन के लिए प्रसिद्ध रही है।"
+                      : "The land of Awadh has long been renowned for its rich culture, folk traditions, languages, literature and social life."}
                   </p>
 
-                  <p className="mt-4 text-xs font-semibold tracking-wide text-[#efc66e]">
+                  <p className="mt-4 max-w-3xl text-sm leading-8 text-[#66736a]">
                     {hi
-                      ? "दौंडिया खेड़ा — एक महत्वपूर्ण ऐतिहासिक केंद्र"
-                      : "Daundia Khera — An Important Historical Centre"}
+                      ? "उन्नाव भी इसी ऐतिहासिक और सांस्कृतिक क्षेत्र का महत्वपूर्ण हिस्सा रहा है। यहाँ के ग्रामीण समाज में खेती-किसानी, पारिवारिक संबंध, लोक रीति-रिवाज और सामुदायिक जीवन की परंपराएँ लंबे समय से महत्वपूर्ण रही हैं।"
+                      : "Unnao has also been an important part of this historical and cultural region. Agriculture, family relationships, folk customs and community life have long been important traditions in its rural society."}
                   </p>
-                </div>
-              </div>
 
-              {/* AWADH ERA */}
-              <div className="mt-12 max-w-3xl">
-                <h5 className="font-heading text-xl font-bold text-forest md:text-2xl">
-                  {hi
-                    ? "अवध के शासनकाल में बैस राजपूत"
-                    : "Bais Rajputs During the Awadh Era"}
-                </h5>
+                  <p className="mt-4 max-w-3xl text-sm leading-8 text-[#66736a]">
+                    {hi
+                      ? "इसी क्षेत्रीय विरासत से किशुनीखेड़ा जैसे गाँवों की सांस्कृतिक पहचान भी जुड़ी हुई है।"
+                      : "The cultural identity of villages like Kishunikhera is also connected with this regional heritage."}
+                  </p>
+                </article>
 
-                <p className="mt-4 text-sm leading-8 text-[#66736a]">
-                  {hi
-                    ? "मुगल और अवध के नवाबी काल में बैस राजपूत इस क्षेत्र के कई हिस्सों में प्रभावशाली जमींदारों, तालुकेदारों और स्थानीय शासकों के रूप में जाने जाते थे। क्षेत्र की सामाजिक, राजनीतिक और सांस्कृतिक व्यवस्था में उनकी महत्वपूर्ण भूमिका रही।"
-                    : "During the Mughal and Nawabi periods of Awadh, Bais Rajputs were known in several parts of the region as influential landholders, taluqdars and local leaders. They played an important role in the region's social and political life."}
-                </p>
-              </div>
+                {/* 04 - FREEDOM STRUGGLE */}
+                <article className="relative pb-14">
+                  <span className="absolute -left-[37px] top-1 h-4 w-4 rounded-full border-4 border-[#f3eddf] bg-[#b78a36] md:-left-[53px]" />
 
-              {/* 1857 FREEDOM STRUGGLE */}
-              <div className="mt-10 rounded-2xl border border-[#dfd2b8] bg-[#fffdf8] p-6 md:p-8">
-                <span className="text-[10px] font-bold tracking-[2px] text-[#a57928]">
-                  1857 — {hi ? "स्वतंत्रता संग्राम" : "THE FREEDOM STRUGGLE"}
-                </span>
+                  <span className="text-[10px] font-bold tracking-[2px] text-[#a57928]">
+                    04 — 1857
+                  </span>
 
-                <h5 className="mt-3 font-heading text-2xl font-bold text-forest md:text-3xl">
-                  {hi
-                    ? "राणा बेनी माधव सिंह"
-                    : "Rana Beni Madho Singh"}
-                </h5>
+                  <h4 className="mt-3 font-heading text-2xl font-bold text-forest md:text-3xl">
+                    {hi ? "1857 की क्रांति और उन्नाव" : "Unnao in the Freedom Struggle"}
+                  </h4>
 
-                <p className="mt-4 text-sm leading-8 text-[#66736a]">
-                  {hi
-                    ? "1857 का स्वतंत्रता संग्राम बैसवाड़ा के इतिहास का एक महत्वपूर्ण अध्याय है। इस संघर्ष में क्षेत्र के कई स्थानीय नेताओं ने अंग्रेजी शासन के विरुद्ध आवाज उठाई। इनमें राणा बेनी माधव सिंह का नाम विशेष रूप से उल्लेखनीय है। वे शंकरपुर के प्रमुख तालुकेदार थे और 1857 के विद्रोह में अंग्रेजी शासन के विरुद्ध संघर्ष करने वाले प्रमुख क्षेत्रीय नेताओं में शामिल थे।"
-                    : "The freedom struggle of 1857 is an important chapter in Baiswara's history. Among the regional leaders who resisted British rule was Rana Beni Madho Singh, a prominent taluqdar of Shankarpur who took part in the uprising against British authority."}
-                </p>
-              </div>
+                  <p className="mt-5 max-w-3xl text-sm leading-8 text-[#66736a]">
+                    {hi
+                      ? "1857 का स्वतंत्रता संग्राम उन्नाव के इतिहास का एक महत्वपूर्ण अध्याय है। इस क्षेत्र में भी अंग्रेजी शासन के विरुद्ध संघर्ष हुआ। 1857 के बाद प्रशासनिक व्यवस्था में बदलाव आए और उन्नाव एक अलग जिला प्रशासनिक इकाई के रूप में स्थापित हुआ।"
+                      : "The freedom struggle of 1857 is an important chapter in the history of Unnao. This region also witnessed resistance against British rule. Following the events of 1857, administrative changes took place and Unnao was established as a separate district administrative unit."}
+                  </p>
 
-              {/* KISHUNIKHERA CONNECTION */}
-              <div className="mt-12 max-w-3xl">
-                <h5 className="font-heading text-xl font-bold text-forest md:text-2xl">
-                  {hi
-                    ? "किशुनीखेड़ा और हमारी विरासत"
-                    : "Kishunikhera & Our Heritage"}
-                </h5>
-
-                <p className="mt-4 text-sm leading-8 text-[#66736a]">
-                  {hi
-                    ? "किशुनीखेड़ा में भी बैस ठाकुर परिवारों की उपस्थिति गाँव की सामाजिक और सांस्कृतिक पहचान का एक महत्वपूर्ण हिस्सा है। यहाँ की पीढ़ियों से जुड़ी यादें, पारिवारिक संस्कार और अपनी जन्मभूमि के प्रति लगाव इस विरासत को आगे बढ़ाते हैं।"
-                    : "Bais Thakur families are also an important part of Kishunikhera's social and cultural identity. Generational memories, family traditions and attachment to the birthplace continue to carry this heritage forward."}
-                </p>
-              </div>
-
-              {/* CLOSING HIGHLIGHT */}
-              <div className="mt-10 rounded-2xl bg-forest px-6 py-8 text-center md:px-10 md:py-10">
-                <span className="text-3xl">☀</span>
-
-                <h5 className="mt-4 font-heading text-2xl font-bold leading-relaxed text-white md:text-3xl">
-                  {hi
-                    ? "बैसवाड़ा की धरती, सूर्यवंशी परंपरा और अपनी जड़ों से जुड़ा गौरव।"
-                    : "The Land of Baiswara, Suryavanshi Tradition and Pride in Our Roots."}
-                </h5>
-
-                <p className="mt-4 text-xs tracking-[2px] text-[#efc66e]">
-                  {hi
-                    ? "हमारी विरासत • हमारी पहचान"
-                    : "OUR HERITAGE • OUR IDENTITY"}
-                </p>
-              </div>
-
-            </article>
-
-            {/* 03 - AWADH HERITAGE */}
-            <article className="relative pb-14">
-              <span className="absolute -left-[37px] top-1 h-4 w-4 rounded-full border-4 border-[#f3eddf] bg-[#b78a36] md:-left-[53px]" />
-
-              <span className="text-[10px] font-bold tracking-[2px] text-[#a57928]">
-                03 — {hi ? "अवध की विरासत" : "THE HERITAGE OF AWADH"}
-              </span>
-
-              <h4 className="mt-3 font-heading text-2xl font-bold text-forest md:text-3xl">
-                {hi ? "अवध की धरती और हमारी विरासत" : "The Heritage of Awadh"}
-              </h4>
-
-              <p className="mt-5 max-w-3xl text-sm leading-8 text-[#66736a]">
-                {hi
-                  ? "अवध की धरती अपनी समृद्ध संस्कृति, लोक परंपराओं, भाषा, साहित्य और सामाजिक जीवन के लिए प्रसिद्ध रही है।"
-                  : "The land of Awadh has long been renowned for its rich culture, folk traditions, languages, literature and social life."}
-              </p>
-
-              <p className="mt-4 max-w-3xl text-sm leading-8 text-[#66736a]">
-                {hi
-                  ? "उन्नाव भी इसी ऐतिहासिक और सांस्कृतिक क्षेत्र का महत्वपूर्ण हिस्सा रहा है। यहाँ के ग्रामीण समाज में खेती-किसानी, पारिवारिक संबंध, लोक रीति-रिवाज और सामुदायिक जीवन की परंपराएँ लंबे समय से महत्वपूर्ण रही हैं।"
-                  : "Unnao has also been an important part of this historical and cultural region. Agriculture, family relationships, folk customs and community life have long been important traditions in its rural society."}
-              </p>
-
-              <p className="mt-4 max-w-3xl text-sm leading-8 text-[#66736a]">
-                {hi
-                  ? "इसी क्षेत्रीय विरासत से किशुनीखेड़ा जैसे गाँवों की सांस्कृतिक पहचान भी जुड़ी हुई है।"
-                  : "The cultural identity of villages like Kishunikhera is also connected with this regional heritage."}
-              </p>
-            </article>
-
-            {/* 04 - FREEDOM STRUGGLE */}
-            <article className="relative pb-14">
-              <span className="absolute -left-[37px] top-1 h-4 w-4 rounded-full border-4 border-[#f3eddf] bg-[#b78a36] md:-left-[53px]" />
-
-              <span className="text-[10px] font-bold tracking-[2px] text-[#a57928]">
-                04 — 1857
-              </span>
-
-              <h4 className="mt-3 font-heading text-2xl font-bold text-forest md:text-3xl">
-                {hi ? "1857 की क्रांति और उन्नाव" : "Unnao in the Freedom Struggle"}
-              </h4>
-
-              <p className="mt-5 max-w-3xl text-sm leading-8 text-[#66736a]">
-                {hi
-                  ? "1857 का स्वतंत्रता संग्राम उन्नाव के इतिहास का एक महत्वपूर्ण अध्याय है। इस क्षेत्र में भी अंग्रेजी शासन के विरुद्ध संघर्ष हुआ। 1857 के बाद प्रशासनिक व्यवस्था में बदलाव आए और उन्नाव एक अलग जिला प्रशासनिक इकाई के रूप में स्थापित हुआ।"
-                  : "The freedom struggle of 1857 is an important chapter in the history of Unnao. This region also witnessed resistance against British rule. Following the events of 1857, administrative changes took place and Unnao was established as a separate district administrative unit."}
-              </p>
-
-              <p className="mt-4 max-w-3xl text-sm leading-8 text-[#66736a]">
-                {hi
-                  ? "वर्ष 1869 में जिले का विस्तार हुआ और उन्नाव नगर को नगरपालिका का दर्जा मिला।"
-                  : "In 1869, the district expanded and Unnao town was granted municipal status."}
-              </p>
-            </article>
+                  <p className="mt-4 max-w-3xl text-sm leading-8 text-[#66736a]">
+                    {hi
+                      ? "वर्ष 1869 में जिले का विस्तार हुआ और उन्नाव नगर को नगरपालिका का दर्जा मिला।"
+                      : "In 1869, the district expanded and Unnao town was granted municipal status."}
+                  </p>
+                </article>
+              </>
+            )}
           </div>
+
 
           {/* LANGUAGE & CULTURE */}
           <div className="mt-16 overflow-hidden rounded-3xl bg-forest">
