@@ -16,7 +16,7 @@ export function History({ hi, showFullHistory, setShowFullHistory }) {
             <h2 className="mt-5 font-heading text-4xl font-bold leading-tight text-forest-dark sm:text-5xl md:text-6xl">
               {hi
                 ? "किशुनीखेड़ा — हमारी पहचान, हमारा इतिहास"
-                : "Kishunikhera — Our Identity, Our History"}
+                : "Kishuni Khera — Our Identity, Our History"}
             </h2>
 
             <p className="mt-5 font-heading text-lg italic text-[#a57928] md:text-xl">
@@ -31,14 +31,14 @@ export function History({ hi, showFullHistory, setShowFullHistory }) {
             <div className="relative">
               <img
                 src="/images/kishunikhera-road-01.jpeg"
-                alt={hi ? "किशुनीखेड़ा गाँव का रास्ता" : "A road in Kishunikhera village"}
+                alt={hi ? "किशुनीखेड़ा गाँव का रास्ता" : "A road in Kishuni Khera village"}
                 loading="lazy"
                 className="h-[340px] w-full rounded-2xl object-cover shadow-xl md:h-[470px]"
               />
 
               <div className="absolute bottom-5 left-5 rounded-xl bg-[#fffdf8]/95 px-5 py-4 shadow-lg">
                 <p className="font-heading text-xl font-bold text-forest">
-                  Kishunikhera
+                  Kishuni Khera
                 </p>
                 <p className="mt-1 text-[10px] tracking-[2px] text-stone-500">
                   DHANKOLI · UNNAO
@@ -58,7 +58,7 @@ export function History({ hi, showFullHistory, setShowFullHistory }) {
               <p className="mt-6 text-sm leading-8 text-[#66736a]">
                 {hi
                   ? "उत्तर प्रदेश के उन्नाव जिले के सुमेरपुर क्षेत्र में स्थित धनकौली ग्राम पंचायत से जुड़ा किशुनीखेड़ा, जिसे स्थानीय रूप से कसुनी खेड़ा भी कहा जाता है, हमारी मिट्टी और हमारी पहचान का हिस्सा है।"
-                  : "Kishunikhera, also locally known as Kasuni Khera, is associated with Dhankauli Gram Panchayat in the Sumerpur area of Unnao district, Uttar Pradesh. It is a part of our homeland and our identity."}
+                  : "Kishuni Khera (Kishunikhera), also locally known as Kasuni Khera, is associated with Dhankauli Gram Panchayat in the Sumerpur area of Unnao district, Uttar Pradesh. It is a part of our homeland and our identity."}
               </p>
 
               <p className="mt-4 text-sm leading-8 text-[#66736a]">
@@ -84,7 +84,7 @@ export function History({ hi, showFullHistory, setShowFullHistory }) {
             <p className="mt-4 text-sm leading-8 text-[#66736a]">
               {hi
                 ? "किशुनीखेड़ा की क्षेत्रीय पहचान को समझने के लिए उन्नाव के इतिहास को जानना भी महत्वपूर्ण है।"
-                : "Understanding the history of Unnao is also important to understanding the regional identity of Kishunikhera."}
+                : "Understanding the history of Unnao is also important to understanding the regional identity of Kishuni Khera."}
             </p>
           </div>
 
@@ -300,13 +300,13 @@ export function History({ hi, showFullHistory, setShowFullHistory }) {
                     <h5 className="font-heading text-xl font-bold text-forest md:text-2xl">
                       {hi
                         ? "किशुनीखेड़ा और हमारी विरासत"
-                        : "Kishunikhera & Our Heritage"}
+                        : "Kishuni Khera & Our Heritage"}
                     </h5>
 
                     <p className="mt-4 text-sm leading-8 text-[#66736a]">
                       {hi
                         ? "किशुनीखेड़ा में भी बैस ठाकुर परिवारों की उपस्थिति गाँव की सामाजिक और सांस्कृतिक पहचान का एक महत्वपूर्ण हिस्सा है। यहाँ की पीढ़ियों से जुड़ी यादें, पारिवारिक संस्कार और अपनी जन्मभूमि के प्रति लगाव इस विरासत को आगे बढ़ाते हैं।"
-                        : "Bais Thakur families are also an important part of Kishunikhera's social and cultural identity. Generational memories, family traditions and attachment to the birthplace continue to carry this heritage forward."}
+                        : "Bais Thakur families are also an important part of Kishuni Khera's social and cultural identity. Generational memories, family traditions and attachment to the birthplace continue to carry this heritage forward."}
                     </p>
                   </div>
 
@@ -378,7 +378,7 @@ export function History({ hi, showFullHistory, setShowFullHistory }) {
                   <p className="mt-4 max-w-3xl text-sm leading-8 text-[#66736a]">
                     {hi
                       ? "इसी क्षेत्रीय विरासत से किशुनीखेड़ा जैसे गाँवों की सांस्कृतिक पहचान भी जुड़ी हुई है।"
-                      : "The cultural identity of villages like Kishunikhera is also connected with this regional heritage."}
+                      : "The cultural identity of villages like Kishuni Khera is also connected with this regional heritage."}
                   </p>
                 </article>
 
@@ -428,7 +428,7 @@ export function History({ hi, showFullHistory, setShowFullHistory }) {
                 <p className="mt-6 text-sm leading-8 text-white/75">
                   {hi
                     ? "किशुनीखेड़ा और आसपास का क्षेत्र अवधी और बैसवारी की सांस्कृतिक परंपराओं से जुड़ा है। हिंदी भी यहाँ के दैनिक जीवन और संवाद का महत्वपूर्ण माध्यम है।"
-                    : "Kishunikhera and the surrounding region are connected with the cultural traditions of Awadhi and Baiswari. Hindi is also an important medium of everyday communication and life here."}
+                    : "Kishuni Khera and the surrounding region are connected with the cultural traditions of Awadhi and Baiswari. Hindi is also an important medium of everyday communication and life here."}
                 </p>
 
                 <p className="mt-4 text-sm leading-8 text-white/75">
@@ -474,13 +474,13 @@ export function History({ hi, showFullHistory, setShowFullHistory }) {
             <p className="mt-7 text-sm leading-8 text-[#66736a]">
               {hi
                 ? "हर गाँव की अपनी एक कहानी होती है। किशुनीखेड़ा की पहचान भी यहाँ के लोगों, परिवारों, परंपराओं और पीढ़ियों से जुड़ी यादों में बसती है।"
-                : "Every village has a story of its own. The identity of Kishunikhera lives in its people, families, traditions and memories connected across generations."}
+                : "Every village has a story of its own. The identity of Kishuni Khera lives in its people, families, traditions and memories connected across generations."}
             </p>
 
             <p className="mt-4 text-sm leading-8 text-[#66736a]">
               {hi
                 ? "हमारी मिट्टी से हमारा रिश्ता, हमारी संस्कृति से हमारा जुड़ाव और अपने गाँव के प्रति हमारा गर्व ही किशुनीखेड़ा की असली पहचान है।"
-                : "Our connection with the land, our attachment to our culture and our pride in our village define the true identity of Kishunikhera."}
+                : "Our connection with the land, our attachment to our culture and our pride in our village define the true identity of Kishuni Khera."}
             </p>
 
             <div className="mt-10 rounded-2xl border border-[#d8c9a9] bg-[#fffdf8] px-6 py-9 shadow-sm">
@@ -489,7 +489,7 @@ export function History({ hi, showFullHistory, setShowFullHistory }) {
               <h4 className="mt-4 font-heading text-2xl font-bold leading-relaxed text-forest md:text-3xl">
                 {hi
                   ? "किशुनीखेड़ा — हमारी जड़ें, हमारा गौरव, हमारा घर।"
-                  : "Kishunikhera — Our Roots, Our Pride, Our Home."}
+                  : "Kishuni Khera — Our Roots, Our Pride, Our Home."}
               </h4>
             </div>
           </div>

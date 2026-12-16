@@ -16,7 +16,7 @@ export function Roads({ hi, selectedRoad, setSelectedRoad, changeRoadPhoto }) {
             subtitle={
               hi
                 ? "किशुनीखेड़ा की सड़कों और रास्तों की वास्तविक तस्वीरें।"
-                : "A glimpse of the roads and routes of Kishunikhera through local photographs."
+                : "A glimpse of the roads and routes of Kishuni Khera through local photographs."
             }
           />
 
@@ -52,7 +52,7 @@ export function Roads({ hi, selectedRoad, setSelectedRoad, changeRoadPhoto }) {
           <p className="mt-7 text-center text-xs text-stone-500">
             {hi
               ? "किशुनीखेड़ा की वास्तविक सड़क तस्वीरें।"
-              : "Photographs contributed from Kishunikhera village."}
+              : "Photographs contributed from Kishuni Khera village."}
           </p>
         </div>
 

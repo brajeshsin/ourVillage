@@ -8,7 +8,7 @@ export function Life({ hi }) {
       {/* 03 LIFE IN VILLAGE */}
       <section id="life" className="bg-[#f3eddf] px-5 py-24 md:py-28">
         <div className="mx-auto max-w-[1180px]">
-          <SectionHeading number="03" eyebrow={hi ? "हमारी जीवनशैली" : "Everyday village life"} title={hi ? "गाँव की ज़िंदगी, अपने अंदाज़ में।" : "Life in Kishunikhera."} subtitle={hi ? "लोग, खेत, घर और रोज़मर्रा की छोटी-छोटी खुशियाँ।" : "The everyday moments, familiar faces and simple experiences that make a village feel like home."} />
+          <SectionHeading number="03" eyebrow={hi ? "हमारी जीवनशैली" : "Everyday village life"} title={hi ? "गाँव की ज़िंदगी, अपने अंदाज़ में।" : "Life in Kishuni Khera."} subtitle={hi ? "लोग, खेत, घर और रोज़मर्रा की छोटी-छोटी खुशियाँ।" : "The everyday moments, familiar faces and simple experiences that make a village feel like home."} />
           <div className="grid gap-6 md:grid-cols-3">
             {lifeCards.map((item, index) => (
               <article key={item.title} className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">

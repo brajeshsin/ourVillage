@@ -69,8 +69,8 @@ export const lifeCards = [
 
 export const faqItems = [
   {
-    q: "Where is Kishunikhera located?",
-    a: "Kishunikhera is located in Dhankoli, Unnao district, Uttar Pradesh, India.",
+    q: "Where is Kishuni Khera located?",
+    a: "Kishuni Khera (Kishunikhera) is located in Dhankoli, Unnao district, Uttar Pradesh, India.",
     hq: "किशुनीखेड़ा कहाँ स्थित है?",
     ha: "किशुनीखेड़ा, धन्कौली, जिला उन्नाव, उत्तर प्रदेश, भारत में स्थित है।",
   },

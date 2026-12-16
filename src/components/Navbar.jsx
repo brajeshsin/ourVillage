@@ -18,7 +18,7 @@ export function Navbar({ hi, menuOpen, setMenuOpen, setLanguage }) {
           <a href="#home" className="flex items-center gap-3">
             <span className="grid h-11 w-11 place-items-center rounded-full bg-[#e8f0e6] text-2xl">🌳</span>
             <span>
-              <strong className="block font-heading text-xl text-forest-dark">Kishunikhera</strong>
+              <strong className="block font-heading text-xl text-forest-dark">Kishuni Khera</strong>
               <small className="text-[10px] tracking-[2px] text-stone-500">DHANKOLI · UNNAO, 209863 (Uttar Pradesh)</small>
             </span>
           </a>

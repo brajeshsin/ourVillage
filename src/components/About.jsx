@@ -20,7 +20,7 @@ export function About({ hi }) {
                 {hi ? "अपनी मिट्टी से जुड़ी एक पहचान।" : "A place we proudly call home."}
               </h3>
               <p className="mt-6 text-sm leading-8 text-[#66736a]">
-                {hi ? "किशुनीखेड़ा, धन्कौली, उन्नाव, उत्तर प्रदेश में हमारा अपना गाँव है। इसकी पहचान यहाँ की गलियों, खेतों, त्योहारों और लोगों के अपनापन से है। यह डिजिटल मंच हमारे गाँव की कहानी, संस्कृति और यादों को दुनिया तक पहुँचाने की एक कोशिश है।" : "Kishunikhera is our home in Dhankoli, Unnao, Uttar Pradesh. This digital space is an effort to share our village's identity, stories, culture and memories with the world."}
+                {hi ? "किशुनीखेड़ा, धन्कौली, उन्नाव, उत्तर प्रदेश में हमारा अपना गाँव है। इसकी पहचान यहाँ की गलियों, खेतों, त्योहारों और लोगों के अपनापन से है। यह डिजिटल मंच हमारे गाँव की कहानी, संस्कृति और यादों को दुनिया तक पहुँचाने की एक कोशिश है।" : "Kishuni Khera is our home in Dhankoli, Unnao, Uttar Pradesh. This digital space is an effort to share our village's identity, stories, culture and memories with the world."}
               </p>
               <a href="#life" className="mt-7 inline-flex items-center gap-3 text-sm font-bold text-[#946719] hover:gap-5 transition-all">
                 {hi ? "गाँव के जीवन को जानें" : "Discover village life"} <ArrowRight size={16} />

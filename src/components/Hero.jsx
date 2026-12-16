@@ -16,7 +16,7 @@ export function Hero({ hi }) {
               {hi ? "एक गाँव, हज़ारों यादें" : "A village. A thousand memories."}
             </span>
             <h1 className="mt-8 font-heading text-5xl font-bold leading-[1.1] text-white sm:text-6xl md:text-8xl">
-              {hi ? <>स्वागत है<br /><span className="text-[#efc66e]">किशुनीखेड़ा में</span></> : <>Welcome to<br /><span className="text-[#efc66e]">Kishunikhera</span></>}
+              {hi ? <>स्वागत है<br /><span className="text-[#efc66e]">किशुनीखेड़ा में</span></> : <>Welcome to<br /><span className="text-[#efc66e]">Kishuni Khera</span></>}
             </h1>
             <p className="mt-5 font-heading text-xl italic text-white/90 md:text-2xl">
               {hi ? "धन्कौली, उन्नाव" : "Dhankoli, Unnao"}
@@ -36,7 +36,7 @@ export function Hero({ hi }) {
         </div>
 
         <div className="absolute bottom-8 left-0 right-0 z-10 mx-auto flex max-w-[1240px] items-center justify-between px-6 text-[10px] text-white md:px-10">
-          <span className="flex items-center gap-2"><MapPin size={15} className="text-[#efc66e]" /> Kishunikhera, Dhankoli, Unnao</span>
+          <span className="flex items-center gap-2"><MapPin size={15} className="text-[#efc66e]" /> Kishuni Khera, Dhankoli, Unnao</span>
           <a href="#about" className="hidden items-center gap-2 tracking-[2px] sm:flex">SCROLL TO DISCOVER <ArrowDown size={14} /></a>
         </div>
       </section>

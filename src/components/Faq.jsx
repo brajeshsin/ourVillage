@@ -13,7 +13,7 @@ export function Faq({ hi, openFaq, setOpenFaq }) {
               {hi ? "कुछ ज़रूरी सवाल।" : "Good to know."}
             </h2>
             <p className="mt-5 max-w-sm text-sm leading-8 text-[#66736a]">
-              {hi ? "किशुनीखेड़ा के बारे में कुछ सामान्य सवालों के जवाब।" : "A few helpful answers about Kishunikhera and this village website."}
+              {hi ? "किशुनीखेड़ा के बारे में कुछ सामान्य सवालों के जवाब।" : "A few helpful answers about Kishuni Khera and this village website."}
             </p>
           </div>
           <div className="divide-y divide-[#e9e1d2] border-y border-[#e9e1d2]">

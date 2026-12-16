@@ -14,7 +14,7 @@ export function ShareStory({ hi }) {
                 {hi ? "मेरा गाँव, मेरी पहचान।" : "Mera Gaon, Meri Pehchaan."}
               </h2>
               <p className="mt-5 text-sm leading-8 text-[#66736a]">
-                {hi ? "क्या आपके पास किशुनीखेड़ा की कोई तस्वीर, याद या कहानी है? इसे हमारे साथ साझा करें और गाँव की डिजिटल पहचान बनाने में योगदान दें।" : "Have a photograph, a memory or a story about Kishunikhera? Share it with us and help build our village's digital identity."}
+                {hi ? "क्या आपके पास किशुनीखेड़ा की कोई तस्वीर, याद या कहानी है? इसे हमारे साथ साझा करें और गाँव की डिजिटल पहचान बनाने में योगदान दें।" : "Have a photograph, a memory or a story about Kishuni Khera? Share it with us and help build our village's digital identity."}
               </p>
               <a href="mailto:hello@kishunikhera.in?subject=Kishunikhera%20website" className="mt-7 inline-flex items-center gap-3 rounded-full bg-[#dca943] px-7 py-4 text-xs font-bold text-[#18271f] transition hover:bg-forest hover:text-white">
                 {hi ? "अपनी कहानी साझा करें" : "Share Your Story"} <ArrowRight size={16} />

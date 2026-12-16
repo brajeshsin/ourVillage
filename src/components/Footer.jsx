@@ -9,7 +9,7 @@ export function Footer() {
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-3">
               <span className="text-3xl">🌳</span>
-              <span className="font-heading text-2xl font-bold">Kishunikhera</span>
+              <span className="font-heading text-2xl font-bold">Kishuni Khera</span>
             </div>
             <p className="mt-5 text-sm leading-7 text-white/60">Dhankoli, Unnao<br />Uttar Pradesh, India</p>
             <p className="mt-5 font-heading text-sm italic text-[#efc66e]">Rooted in Tradition.<br />Connected to the World.</p>
@@ -41,7 +41,7 @@ export function Footer() {
         </div>
 
         <div className="mx-auto mt-14 max-w-[1180px] border-t border-white/15 pt-6 text-center text-[10px] leading-6 text-white/40">
-          © 2026 Kishunikhera, Dhankoli, Unnao. Proud Village, Proud People.
+          © 2026 Kishuni Khera, Dhankoli, Unnao. Proud Village, Proud People.
           <br />
           A community website concept. Information is being collected and verified.
         </div>
