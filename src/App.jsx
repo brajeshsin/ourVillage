@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
@@ -12,6 +12,7 @@ import { Community } from "./components/Community";
 import { Development } from "./components/Development";
 import { Location } from "./components/Location";
 import { ShareStory } from "./components/ShareStory";
+import { ContributionGalleryPage, VillageContributions } from "./components/VillageContributions";
 import { Faq } from "./components/Faq";
 import { Footer } from "./components/Footer";
 import { roadPhotos } from "./components/siteData";
@@ -22,7 +23,18 @@ function App() {
   const [openFaq, setOpenFaq] = useState(0);
   const [selectedRoad, setSelectedRoad] = useState(null);
   const [showFullHistory, setShowFullHistory] = useState(false);
+  const [galleryRoute, setGalleryRoute] = useState(window.location.hash === "#contributions");
   const hi = language === "HI";
+
+  useEffect(() => {
+    const handleHashChange = () => setGalleryRoute(window.location.hash === "#contributions");
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  if (galleryRoute) {
+    return <ContributionGalleryPage hi={hi} onBack={() => { window.location.hash = "contribute"; }} />;
+  }
 
   const changeRoadPhoto = (direction) => {
     const currentIndex = roadPhotos.findIndex((photo) => photo.src === selectedRoad.src);
@@ -31,7 +43,7 @@ function App() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-ivory pt-[76px] text-[#18271f] md:pt-[84px]">
+    <main className="min-h-screen overflow-x-hidden bg-ivory pt-[76px] text-[#18271f] md:pt-[84px]">
       <Navbar hi={hi} menuOpen={menuOpen} setMenuOpen={setMenuOpen} setLanguage={setLanguage} />
       <Hero hi={hi} />
       <About hi={hi} />
@@ -40,6 +52,7 @@ function App() {
       <Places hi={hi} />
       <Culture hi={hi} />
       <Gallery hi={hi} />
+      <VillageContributions hi={hi} />
       <History hi={hi} showFullHistory={showFullHistory} setShowFullHistory={setShowFullHistory} />
       <Community hi={hi} />
       <Development hi={hi} />

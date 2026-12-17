@@ -15,7 +15,7 @@ export function Hero({ hi }) {
               <span className="h-px w-10 bg-[#efc66e]" />
               {hi ? "एक गाँव, हज़ारों यादें" : "A village. A thousand memories."}
             </span>
-            <h1 className="mt-8 font-heading text-5xl font-bold leading-[1.1] text-white sm:text-6xl md:text-8xl">
+            <h1 className="mt-8 font-heading text-[2.55rem] font-bold leading-[1.1] text-white sm:text-6xl md:text-8xl">
               {hi ? <>स्वागत है<br /><span className="text-[#efc66e]">किशुनीखेड़ा में</span></> : <>Welcome to<br /><span className="text-[#efc66e]">Kishuni Khera</span></>}
             </h1>
             <p className="mt-5 font-heading text-xl italic text-white/90 md:text-2xl">

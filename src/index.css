@@ -21,6 +21,8 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 [id] {
@@ -35,9 +37,31 @@ html {
 
 body {
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
   background: var(--color-ivory);
   color: var(--color-forest-dark);
   font-family: var(--font-body);
+}
+
+#root {
+  min-width: 0;
+  max-width: 100%;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  min-width: 0;
+  max-width: 100%;
 }
 
 button,
@@ -45,4 +69,14 @@ a,
 [role="button"] {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 359px) {
+  .navbar-brand-address {
+    display: none;
+  }
+
+  .navbar-language button {
+    padding-inline: 0.5rem;
+  }
 }

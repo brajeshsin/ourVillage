@@ -1,0 +1,19 @@
+{
+  "name": "gaon-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "cloudinary": "^2.12.0",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0",
+    "file-type": "^22.3.0",
+    "mongoose": "^9.13.6",
+    "multer": "^2.5.0"
+  }
+}

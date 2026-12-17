@@ -124,9 +124,6 @@ export function Roads({ hi, selectedRoad, setSelectedRoad, changeRoadPhoto }) {
           </div>
         )}
       </section>
-
-
-
     </>
   );
 }
