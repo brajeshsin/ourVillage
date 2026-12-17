@@ -3,6 +3,11 @@
   "installCommand": "npm install && npm install --prefix backend",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "build": {
+    "env": {
+      "VITE_API_URL": "https://ourvillage.onrender.com"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",
