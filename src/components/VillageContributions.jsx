@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, ImagePlus, LoaderCircle, Upload, X } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
-const apiUrl = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+const configuredApiUrl = (import.meta.env.VITE_API_URL ?? "").trim().replace(/\/$/, "");
+const isLocalApiUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configuredApiUrl);
+const apiUrl = import.meta.env.PROD && isLocalApiUrl ? "" : configuredApiUrl;
 
 const categories = [
   ["all", "All", "सभी"],
@@ -258,7 +260,19 @@ export function VillageContributions({ hi }) {
         method: "POST",
         body: formData,
       });
-      const result = await response.json();
+      const responseText = await response.text();
+      let result;
+
+      try {
+        result = responseText ? JSON.parse(responseText) : {};
+      } catch {
+        throw new Error(
+          response.ok
+            ? "The server returned an invalid response"
+            : `Upload failed (${response.status}). The API is unavailable.`,
+        );
+      }
+
       if (!response.ok) throw new Error(result.error ?? "Could not save your contribution");
 
       setContributions((current) => [result, ...current]);

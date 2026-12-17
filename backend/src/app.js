@@ -6,7 +6,10 @@ import apiRoutes from "./routes/index.js";
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_ORIGIN ?? "http://localhost:5173" }));
+app.use(cors({
+  origin: process.env.CLIENT_ORIGIN
+    ?? (process.env.VERCEL ? true : "http://localhost:5173"),
+}));
 app.use(express.json());
 app.use(
   "/uploads",

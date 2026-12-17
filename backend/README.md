@@ -21,6 +21,10 @@ Image uploads are stored permanently in Cloudinary. Set
 `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, and
 optionally `CLOUDINARY_FOLDER` in `backend/.env`.
 
+For Vercel deployment, set the MongoDB and Cloudinary variables in the Vercel
+project environment. The included `api/index.js` and `vercel.json` expose the
+Express API at the same domain as the frontend.
+
 ## Starter endpoint
 
 - `GET /api/health` returns `{ "status": "ok" }`.
