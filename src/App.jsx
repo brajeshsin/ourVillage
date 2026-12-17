@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
@@ -15,6 +15,7 @@ import { ShareStory } from "./components/ShareStory";
 import { ContributionGalleryPage, VillageContributions } from "./components/VillageContributions";
 import { Faq } from "./components/Faq";
 import { Footer } from "./components/Footer";
+import { ContributionWelcomeModal } from "./components/ContributionWelcomeModal";
 import { roadPhotos } from "./components/siteData";
 
 function App() {
@@ -24,7 +25,17 @@ function App() {
   const [selectedRoad, setSelectedRoad] = useState(null);
   const [showFullHistory, setShowFullHistory] = useState(false);
   const [galleryRoute, setGalleryRoute] = useState(window.location.hash === "#contributions");
+  const [showContributionWelcome, setShowContributionWelcome] = useState(true);
   const hi = language === "HI";
+
+  const closeContributionWelcome = useCallback(() => {
+    setShowContributionWelcome(false);
+  }, []);
+
+  const goToContributionSection = useCallback(() => {
+    setShowContributionWelcome(false);
+    window.location.hash = "contribute";
+  }, []);
 
   useEffect(() => {
     const handleHashChange = () => setGalleryRoute(window.location.hash === "#contributions");
@@ -43,24 +54,32 @@ function App() {
   };
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-ivory pt-[76px] text-[#18271f] md:pt-[84px]">
-      <Navbar hi={hi} menuOpen={menuOpen} setMenuOpen={setMenuOpen} setLanguage={setLanguage} />
-      <Hero hi={hi} />
-      <About hi={hi} />
-      <Roads hi={hi} selectedRoad={selectedRoad} setSelectedRoad={setSelectedRoad} changeRoadPhoto={changeRoadPhoto} />
-      <Life hi={hi} />
-      <Places hi={hi} />
-      <Culture hi={hi} />
-      <Gallery hi={hi} />
-      <VillageContributions hi={hi} />
-      <History hi={hi} showFullHistory={showFullHistory} setShowFullHistory={setShowFullHistory} />
-      <Community hi={hi} />
-      <Development hi={hi} />
-      <Location hi={hi} />
-      <ShareStory hi={hi} />
-      <Faq hi={hi} openFaq={openFaq} setOpenFaq={setOpenFaq} />
-      <Footer />
-    </main>
+    <>
+      <main className="min-h-screen overflow-x-hidden bg-ivory pt-[76px] text-[#18271f] md:pt-[84px]">
+        <Navbar hi={hi} menuOpen={menuOpen} setMenuOpen={setMenuOpen} setLanguage={setLanguage} />
+        <Hero hi={hi} />
+        <About hi={hi} />
+        <Roads hi={hi} selectedRoad={selectedRoad} setSelectedRoad={setSelectedRoad} changeRoadPhoto={changeRoadPhoto} />
+        <Life hi={hi} />
+        <Places hi={hi} />
+        <Culture hi={hi} />
+        <Gallery hi={hi} />
+        <VillageContributions hi={hi} />
+        <History hi={hi} showFullHistory={showFullHistory} setShowFullHistory={setShowFullHistory} />
+        <Community hi={hi} />
+        <Development hi={hi} />
+        <Location hi={hi} />
+        <ShareStory hi={hi} />
+        <Faq hi={hi} openFaq={openFaq} setOpenFaq={setOpenFaq} />
+        <Footer />
+      </main>
+      {showContributionWelcome && (
+        <ContributionWelcomeModal
+          onClose={closeContributionWelcome}
+          onGoToContribution={goToContributionSection}
+        />
+      )}
+    </>
   );
 }
 
