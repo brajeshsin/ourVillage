@@ -4,6 +4,9 @@ import { SectionHeading } from "./SectionHeading";
 import { photos, roadPhotos } from "./siteData";
 
 const dummyCultureImage = "/images/dummy-culture.svg";
+const configuredApiUrl = (import.meta.env.VITE_API_URL ?? "").trim().replace(/\/$/, "");
+const isLocalApiUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configuredApiUrl);
+const apiUrl = import.meta.env.PROD && isLocalApiUrl ? "" : configuredApiUrl;
 const localFestivalPhotos = [
   photos.festival,
   ...roadPhotos.map((photo) => photo.src),
@@ -12,6 +15,10 @@ const localFestivalPhotos = [
 function handleCultureImageError(event) {
   event.currentTarget.onerror = null;
   event.currentTarget.src = dummyCultureImage;
+}
+
+function resolveContributionImageUrl(url) {
+  return url.startsWith("http") ? url : `${apiUrl}${url}`;
 }
 
 const cultureDetails = {
@@ -114,7 +121,7 @@ function FestivalImagePreview({ images, selectedIndex, label, onClose, onPreviou
         <ChevronLeft size={30} />
       </button>
       <div className="flex max-h-[90vh] flex-col items-center gap-4" onClick={(event) => event.stopPropagation()}>
-        <img src={images[selectedIndex]} alt={`${label} ${selectedIndex + 1}`} className="max-h-[78vh] max-w-full rounded-xl object-contain" />
+        <img src={images[selectedIndex]} alt={`${label} ${selectedIndex + 1}`} onError={handleCultureImageError} className="max-h-[78vh] max-w-full rounded-xl object-contain" />
         <p className="text-center text-sm font-medium text-white">{label} · {selectedIndex + 1} / {images.length}</p>
       </div>
       <button type="button" onClick={(event) => { event.stopPropagation(); onNext(); }} className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/20 p-3 text-white md:right-8" aria-label="Next image">
@@ -169,9 +176,41 @@ export function CultureDetailPage({ hi, slug, onBack }) {
     ? detail.items.find((entry) => entry.slug === itemSlug)
     : null;
   const [selectedIndex, setSelectedIndex] = useState(null);
+  const [contributions, setContributions] = useState([]);
+  const [contributionError, setContributionError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch(`${apiUrl}/api/contributions`, { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Could not load contributed photographs");
+        return response.json();
+      })
+      .then((items) => {
+        setContributions(items);
+      })
+      .catch((loadError) => {
+        if (loadError.name !== "AbortError") {
+          setContributionError(loadError.message);
+        }
+      });
+
+    return () => controller.abort();
+  }, []);
 
   if (item) {
-    const itemImages = item.images ?? detail.images;
+    const uploadedImages = contributions
+      .filter((contribution) => (
+        contribution.type === "image"
+        && contribution.cultureSection === categorySlug
+        && contribution.cultureItem === itemSlug
+      ))
+      .map((contribution) => resolveContributionImageUrl(contribution.imageUrl));
+    const itemImages = [
+      ...uploadedImages,
+      ...(item.images ?? detail.images),
+    ];
     const itemLabel = hi ? item.hi : item.title;
     const moveImage = (direction) => {
       setSelectedIndex((current) => (
@@ -194,6 +233,9 @@ export function CultureDetailPage({ hi, slug, onBack }) {
 
           <section className="mt-16">
             <h2 className="font-heading text-3xl font-bold text-forest-dark">{hi ? "संबंधित तस्वीरें" : "Related photographs"}</h2>
+            {contributionError && (
+              <p role="alert" className="mt-4 text-sm text-red-700">{contributionError}</p>
+            )}
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {itemImages.map((image, index) => (
                 <button

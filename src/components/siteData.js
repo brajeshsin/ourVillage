@@ -12,6 +12,42 @@ export const photos = {
   festival: "/images/Mandafimata.webp",
 };
 
+export const cultureSectionOptions = [
+  {
+    key: "festivals",
+    label: "Festivals & Celebrations",
+    hi: "त्योहार और उत्सव",
+    items: [
+      { key: "holi", label: "Holi", hi: "होली" },
+      { key: "diwali", label: "Diwali", hi: "दीवाली" },
+      { key: "navratri", label: "Navratri", hi: "नवरात्रि" },
+      { key: "makar-sankranti", label: "Makar Sankranti", hi: "मकर संक्रांति" },
+    ],
+  },
+  {
+    key: "faith",
+    label: "Faith & Traditions",
+    hi: "आस्था और परंपराएँ",
+    items: [
+      { key: "temple-worship", label: "Temple Worship", hi: "मंदिर में पूजा" },
+      { key: "family-traditions", label: "Family Traditions", hi: "पारिवारिक परंपराएँ" },
+      { key: "seasonal-rituals", label: "Seasonal Rituals", hi: "मौसमी रीति-रिवाज" },
+      { key: "community-customs", label: "Community Customs", hi: "सामुदायिक रीति-रिवाज" },
+    ],
+  },
+  {
+    key: "food",
+    label: "Food & Everyday Life",
+    hi: "खान-पान और जीवन",
+    items: [
+      { key: "traditional-meals", label: "Traditional Meals", hi: "पारंपरिक भोजन" },
+      { key: "seasonal-produce", label: "Seasonal Produce", hi: "मौसमी उपज" },
+      { key: "village-kitchens", label: "Village Kitchens", hi: "गाँव की रसोई" },
+      { key: "daily-routines", label: "Daily Routines", hi: "रोज़मर्रा की दिनचर्या" },
+    ],
+  },
+];
+
 export const places = [
   {
     title: "Places of Faith",

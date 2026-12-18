@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, ImagePlus, LoaderCircle, Upload, X } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
+import { cultureSectionOptions } from "./siteData";
 
 const configuredApiUrl = (import.meta.env.VITE_API_URL ?? "").trim().replace(/\/$/, "");
 const isLocalApiUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configuredApiUrl);
@@ -173,6 +174,8 @@ export function VillageContributions({ hi }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("village-life");
+  const [cultureSection, setCultureSection] = useState("");
+  const [cultureItem, setCultureItem] = useState("");
   const [image, setImage] = useState(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -236,6 +239,9 @@ export function VillageContributions({ hi }) {
   );
 
   const visibleImages = categoryImages.slice(0, 2);
+  const selectedCultureSection = cultureSectionOptions.find(
+    (section) => section.key === cultureSection,
+  );
 
   function moveImage(direction) {
     setSelectedIndex((current) => (current + direction + categoryImages.length) % categoryImages.length);
@@ -252,6 +258,8 @@ export function VillageContributions({ hi }) {
       const formData = new FormData();
       formData.append("type", "image");
       formData.append("category", category);
+      if (cultureSection) formData.append("cultureSection", cultureSection);
+      if (cultureItem) formData.append("cultureItem", cultureItem);
       formData.append("title", title);
       if (description.trim()) formData.append("description", description.trim());
       if (image) formData.append("image", image);
@@ -280,6 +288,8 @@ export function VillageContributions({ hi }) {
       setTitle("");
       setDescription("");
       setImage(null);
+      setCultureSection("");
+      setCultureItem("");
       if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
       previewUrlRef.current = "";
       setPreviewUrl("");
@@ -316,6 +326,45 @@ export function VillageContributions({ hi }) {
                 ))}
               </select>
             </label>
+
+            <label className="mt-5 block text-xs font-bold uppercase tracking-wider text-stone-600">
+              {hi ? "कल्चर सेक्शन (वैकल्पिक)" : "Culture section (optional)"}
+              <select
+                value={cultureSection}
+                onChange={(event) => {
+                  setCultureSection(event.target.value);
+                  setCultureItem("");
+                  if (event.target.value) setCategory("culture");
+                }}
+                className="mt-2 w-full rounded-xl border border-[#ded6c7] bg-white px-4 py-3 text-sm text-forest-dark"
+              >
+                <option value="">{hi ? "कोई सेक्शन नहीं" : "No culture section"}</option>
+                {cultureSectionOptions.map((section) => (
+                  <option key={section.key} value={section.key}>
+                    {hi ? section.hi : section.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {selectedCultureSection && (
+              <label className="mt-5 block text-xs font-bold uppercase tracking-wider text-stone-600">
+                {hi ? "इस सेक्शन में क्या" : "Choose from this section"}
+                <select
+                  value={cultureItem}
+                  onChange={(event) => setCultureItem(event.target.value)}
+                  required
+                  className="mt-2 w-full rounded-xl border border-[#ded6c7] bg-white px-4 py-3 text-sm text-forest-dark"
+                >
+                  <option value="" disabled>{hi ? "एक विकल्प चुनें" : "Choose an option"}</option>
+                  {selectedCultureSection.items.map((item) => (
+                    <option key={item.key} value={item.key}>
+                      {hi ? item.hi : item.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
 
             <label className="mt-5 block text-xs font-bold uppercase tracking-wider text-stone-600">
               {hi ? "शीर्षक" : "Title"}
