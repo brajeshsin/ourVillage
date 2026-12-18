@@ -19,7 +19,7 @@ export function Navbar({ hi, menuOpen, setMenuOpen, setLanguage }) {
           <a href="#home" className="flex min-w-0 items-center gap-3">
             <span className="grid h-11 w-11 place-items-center rounded-full bg-[#e8f0e6] text-2xl">🌳</span>
             <span className="min-w-0">
-              <strong className="block truncate font-heading text-xl text-forest-dark">Kishuni Khera</strong>
+              <strong className="navbar-brand-name block truncate font-heading text-xl text-forest-dark">Kishuni Khera</strong>
               <small className="navbar-brand-address block max-w-full truncate text-[10px] tracking-[2px] text-stone-500">DHANKOLI · UNNAO, 209863 (Uttar Pradesh)</small>
             </span>
           </a>
@@ -40,14 +40,14 @@ export function Navbar({ hi, menuOpen, setMenuOpen, setLanguage }) {
             <a href="#location" className="hidden rounded-full bg-forest px-5 py-3 text-xs font-bold text-white transition hover:bg-forest-dark sm:block">
               {hi ? "लोकेशन देखें" : "Find Us"}
             </a>
-            <button onClick={() => setMenuOpen(!menuOpen)} className="text-forest md:hidden" aria-label="Toggle menu">
+            <button onClick={() => setMenuOpen(!menuOpen)} className="text-forest lg:hidden" aria-label="Toggle menu">
               {menuOpen ? <X /> : <Menu />}
             </button>
           </div>
         </div>
 
         {menuOpen && (
-          <nav className="absolute left-0 top-full flex w-full flex-col gap-4 border-b border-[#e9e1d2] bg-[#fffdf8] p-6 shadow-xl md:hidden">
+          <nav className="absolute left-0 top-full flex w-full flex-col gap-4 border-b border-[#e9e1d2] bg-[#fffdf8] p-6 shadow-xl lg:hidden">
             {navItems.map(([en, hindi, href]) => (
               <a key={href} href={href} onClick={() => setMenuOpen(false)} className="text-sm font-semibold text-forest">
                 {hi ? hindi : en}

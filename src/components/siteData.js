@@ -9,7 +9,7 @@ export const photos = {
   nature: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=85",
   home: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1000&q=85",
   travel: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85",
-  festival: "https://images.unsplash.com/photo-1604608672516-7b1f9c5c3e7d?auto=format&fit=crop&w=1000&q=85",
+  festival: "/images/Mandafimata.webp",
 };
 
 export const places = [

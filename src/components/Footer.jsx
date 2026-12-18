@@ -5,8 +5,8 @@ export function Footer() {
     <>
       {/* FOOTER */}
       <footer id="contact" className="bg-[#08291d] px-5 pb-7 pt-16 text-white">
-        <div className="mx-auto grid max-w-[1180px] grid-cols-2 gap-10 md:grid-cols-4">
-          <div className="col-span-2 md:col-span-1">
+        <div className="mx-auto grid max-w-[1180px] grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3">
               <span className="text-3xl">🌳</span>
               <span className="font-heading text-2xl font-bold">Kishuni Khera</span>

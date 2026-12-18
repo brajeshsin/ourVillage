@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#e8e1d3"/>
+  <circle cx="600" cy="310" r="120" fill="#c6a15b"/>
+  <path d="M360 635c55-138 142-206 240-206s185 68 240 206H360z" fill="#153d2c"/>
+  <path d="M480 320c0-75 54-135 120-135s120 60 120 135c0 82-54 150-120 150s-120-68-120-150z" fill="#f8f6ef"/>
+  <text x="600" y="735" fill="#153d2c" font-family="Arial, sans-serif" font-size="42" text-anchor="middle">Village Story</text>
+</svg>

@@ -5,7 +5,7 @@ import { About } from "./components/About";
 import { Roads } from "./components/Roads";
 import { Life } from "./components/Life";
 import { Places } from "./components/Places";
-import { Culture } from "./components/Culture";
+import { Culture, CultureDetailPage } from "./components/Culture";
 import { Gallery } from "./components/Gallery";
 import { History } from "./components/History";
 import { Community } from "./components/Community";
@@ -25,6 +25,11 @@ function App() {
   const [selectedRoad, setSelectedRoad] = useState(null);
   const [showFullHistory, setShowFullHistory] = useState(false);
   const [galleryRoute, setGalleryRoute] = useState(window.location.hash === "#contributions");
+  const [cultureRoute, setCultureRoute] = useState(
+    window.location.hash.startsWith("#culture/")
+      ? window.location.hash.slice("#culture/".length)
+      : null,
+  );
   const [showContributionWelcome, setShowContributionWelcome] = useState(true);
   const hi = language === "HI";
 
@@ -38,13 +43,31 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const handleHashChange = () => setGalleryRoute(window.location.hash === "#contributions");
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      setGalleryRoute(hash === "#contributions");
+      setCultureRoute(hash.startsWith("#culture/") ? hash.slice("#culture/".length) : null);
+    };
     window.addEventListener("hashchange", handleHashChange);
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
   if (galleryRoute) {
     return <ContributionGalleryPage hi={hi} onBack={() => { window.location.hash = "contribute"; }} />;
+  }
+
+  if (cultureRoute) {
+    const categorySlug = cultureRoute.split("/")[0];
+    return (
+      <CultureDetailPage
+        key={cultureRoute}
+        hi={hi}
+        slug={cultureRoute}
+        onBack={() => {
+          window.location.hash = cultureRoute.includes("/") ? `culture/${categorySlug}` : "culture";
+        }}
+      />
+    );
   }
 
   const changeRoadPhoto = (direction) => {

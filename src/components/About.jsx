@@ -32,14 +32,14 @@ export function About({ hi }) {
             </div>
           </div>
 
-          <div className="mt-20 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="mt-20 grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 md:grid-cols-4">
             {[
               [Landmark, "01", hi ? "हमारा गाँव" : "Our Village"],
               [Camera, "∞", hi ? "अनगिनत यादें" : "Memories"],
               [Heart, "♥", hi ? "अपना परिवार" : "Community"],
               [MapPin, "UP", hi ? "उत्तर प्रदेश" : "Uttar Pradesh"],
             ].map(([Icon, value, label]) => (
-              <div key={label} className="rounded-2xl border border-[#e9e1d2] bg-white p-7 text-center shadow-sm">
+              <div key={label} className="rounded-2xl border border-[#e9e1d2] bg-white p-5 text-center shadow-sm sm:p-7">
                 <Icon className="mx-auto mb-3 text-[#b78a36]" size={22} />
                 <p className="font-heading text-3xl font-bold text-forest">{value}</p>
                 <p className="mt-2 text-xs text-[#66736a]">{label}</p>
