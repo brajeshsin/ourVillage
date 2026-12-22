@@ -30,10 +30,10 @@ export function History({ hi, showFullHistory, setShowFullHistory }) {
           <div className="grid gap-10 md:grid-cols-2 md:items-center">
             <div className="relative">
               <img
-                src="/images/kishunikhera-road-01.jpeg"
-                alt={hi ? "किशुनीखेड़ा गाँव का रास्ता" : "A road in Kishuni Khera village"}
+                src="/images/Mandafi%20deviTemple.jpeg"
+                alt={hi ? "मंडाफ़ी देवी मंदिर" : "Mandafi Devi Temple"}
                 loading="lazy"
-                className="h-[340px] w-full rounded-2xl object-cover shadow-xl md:h-[470px]"
+                className="h-[340px] w-full rounded-2xl object-cover object-center shadow-xl md:h-[470px]"
               />
 
               <div className="absolute bottom-5 left-5 rounded-xl bg-[#fffdf8]/95 px-5 py-4 shadow-lg">
